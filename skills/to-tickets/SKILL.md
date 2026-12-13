@@ -16,6 +16,8 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 ### 1. Gather context
 
+For GitHub, apply `setup-skills` for its GitHub destination preflight only before resolving issue references for the batch or making publication writes. Use the verified repository to resolve bare issue references.
+
 Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. A spec published by `to-spec` is an issue titled `Spec: <name>` on a remote tracker, or `.scratch/<feature-slug>/spec.md` on the local markdown tracker. A spec published earlier under another name stays resolvable by its exact reference.
 
 If the source is a spec with an `Implementation Decisions` section that proposes modules, require an **Approved** verdict from `/design-review` before drafting or publishing tickets. If that verdict is absent or is **Rework**, stop and send the spec back through `/design-review`. This gate keeps `ready-for-agent` reserved for executable tickets.
@@ -64,6 +66,8 @@ Ask the user:
 Iterate until the user approves the breakdown.
 
 ### 5. Publish the tickets to the configured tracker
+
+For GitHub, confirm that the destination verified in step 1 still matches the user's intent before the first write. If the intended destination changed, apply `setup-skills` for its GitHub destination preflight only and recheck the approved source and relationships for that destination. Use the verified repository explicitly for issue creation and all related operations for this batch, including the initial frontier.
 
 Publish the approved tickets. **How** depends on the tracker `/setup-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
 
